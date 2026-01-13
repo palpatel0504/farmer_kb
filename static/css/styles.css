@@ -1,0 +1,395 @@
+/* =========================================
+   1. VARIABLES & THEME SETUP ("Digital Harvest")
+   ========================================= */
+:root {
+    /* Color Palette - Vibrant & Fun */
+    --gradient-primary: linear-gradient(135deg, #FF8008 0%, #FFC837 100%);
+    /* Orange to Yellow */
+    --gradient-hover: linear-gradient(135deg, #FF9933 0%, #FFD457 100%);
+
+    --accent-blue: #4FACFE;
+    --accent-teal: #00F260;
+    --accent-red: #FF416C;
+
+    --bg-color: #F0F4F8;
+    /* Soft Blue-Grey */
+    --card-bg: rgba(255, 255, 255, 0.9);
+
+    --text-main: #2D3748;
+    --text-muted: #718096;
+    --text-light: #ffffff;
+
+    --border-color: rgba(255, 255, 255, 0.6);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.8);
+
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-colorful: 0 10px 25px -5px rgba(255, 128, 8, 0.3);
+    /* Matches primary orange */
+
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Nunito', sans-serif;
+
+    --radius: 16px;
+    --spacing: 20px;
+    --header-height: 80px;
+}
+
+/* =========================================
+   2. RESET & BASE STYLES
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    background-image:
+        radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 0) 0, hsla(253, 16%, 7%, 0) 50%),
+        radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 0) 0, hsla(225, 39%, 30%, 0) 50%);
+    /* Subtle background texture or gradient can go here if needed */
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: var(--text-main);
+    line-height: 1.25;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+/* =========================================
+   3. LAYOUT & UTILITIES
+   ========================================= */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 var(--spacing);
+}
+
+.main-content {
+    flex: 1;
+    padding: 60px 0;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 2.5rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 24px;
+    display: inline-block;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mb-4 {
+    margin-bottom: 32px;
+}
+
+.flex {
+    display: flex;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.align-center {
+    align-items: center;
+}
+
+/* =========================================
+   4. COMPONENTS: NAVBAR
+   ========================================= */
+.navbar {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #FF8008;
+    /* Fallback */
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+}
+
+.nav-links a {
+    margin-left: 20px;
+    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 1rem;
+    padding: 8px 16px;
+    border-radius: 20px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: rgba(255, 128, 8, 0.1);
+    color: #FF8008;
+}
+
+/* =========================================
+   5. COMPONENTS: CARDS
+   ========================================= */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow-sm);
+    border: var(--glass-border);
+    margin-bottom: 24px;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-colorful);
+    transform: translateY(-5px) scale(1.01);
+}
+
+/* =========================================
+   6. COMPONENTS: FORMS & SEARCH
+   ========================================= */
+.search-box {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 50px;
+    background: #fff;
+    padding: 8px;
+    border-radius: 60px;
+    box-shadow: var(--shadow-md);
+    border: 4px solid rgba(255, 128, 8, 0.1);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    transition: border-color 0.3s ease;
+}
+
+.search-box:focus-within {
+    border-color: rgba(255, 128, 8, 0.4);
+}
+
+.search-input {
+    border: none;
+    outline: none;
+    flex: 1;
+    padding: 15px 25px;
+    font-size: 1.1rem;
+    font-family: var(--font-body);
+    border-radius: 50px;
+    color: var(--text-main);
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    color: var(--text-main);
+}
+
+.form-control {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #E2E8F0;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s;
+    background: #fff;
+}
+
+.form-control:focus {
+    border-color: #FF8008;
+    box-shadow: 0 0 0 3px rgba(255, 128, 8, 0.1);
+    outline: none;
+}
+
+/* =========================================
+   7. BUTTONS
+   ========================================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-family: var(--font-heading);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 128, 8, 0.4);
+}
+
+.btn-primary:hover {
+    background: var(--gradient-hover);
+    box-shadow: 0 6px 20px rgba(255, 128, 8, 0.5);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #fff;
+    color: var(--text-muted);
+    border: 2px solid #E2E8F0;
+}
+
+.btn-secondary:hover {
+    border-color: #CBD5E0;
+    background: #F8FAFC;
+    color: var(--text-main);
+}
+
+.btn-danger {
+    background: var(--accent-red);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 65, 108, 0.3);
+}
+
+.btn-danger:hover {
+    background: #e6305a;
+    transform: translateY(-2px);
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   8. TABLES (ADMIN)
+   ========================================= */
+.table-container {
+    overflow-x: auto;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid #E2E8F0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 20px;
+    text-align: left;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+th {
+    background: #F7FAFC;
+    font-weight: 800;
+    color: var(--text-muted);
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+}
+
+td {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* =========================================
+   9. FOOTER
+   ========================================= */
+.footer {
+    background: #fff;
+    color: var(--text-muted);
+    padding: 50px 0;
+    margin-top: auto;
+    text-align: center;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeIn 0.5s ease-out forwards;
+}

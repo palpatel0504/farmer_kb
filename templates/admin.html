@@ -1,32 +1,49 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
-    <title>Admin Panel</title>
-</head>
+{% block content %}
 
-<body>
+<div class="flex justify-between align-center mb-4">
+    <h1 class="section-title" style="margin-bottom: 0;">Admin Dashboard</h1>
+    <a href="/admin/add" class="btn btn-primary">+ Add New Query</a>
+</div>
 
-    <h2>Admin Panel</h2>
-    <a href="/admin/add">➕ Add New Query</a>
-    <hr>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 5%;">ID</th>
+                <th style="width: 30%;">Issue</th>
+                <th style="width: 50%;">Solution</th>
+                <th style="width: 15%;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                <td>{{ row["id"] }}</td>
+                <td><strong>{{ row["issue"] }}</strong></td>
+                <td>{{ row["solution"][:100] }}{% if row["solution"]|length > 100 %}...{% endif %}</td>
+                <td>
+                    <div class="actions">
+                        <a href="/admin/edit/{{ row['id'] }}" class="btn btn-secondary"
+                            style="padding: 6px 12px; font-size: 0.8rem;">Edit</a>
+                        <a href="/admin/delete/{{ row['id'] }}" class="btn btn-danger"
+                            style="padding: 6px 12px; font-size: 0.8rem;"
+                            onclick="return confirm('Are you sure you want to delete this item?');">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
 
-    {% for r in data %}
-    <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
-        <b>ID:</b> {{ r["id"] }}<br>
-        <b>Issue:</b> {{ r["issue"] }}<br><br>
+            {% if not data %}
+            <tr>
+                <td colspan="4" class="text-center" style="padding: 40px; color: var(--text-muted);">
+                    No entries found in the database.
+                </td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
 
-        <textarea readonly style="width:100%;height:60px;">{{ r["solution"] }}</textarea><br><br>
-
-        <a href="/admin/edit/{{ r['id'] }}">✏️ Edit</a> |
-        <a href="/admin/delete/{{ r['id'] }}" onclick="return confirm('Delete this entry?')">❌ Delete</a>
-    </div>
-    {% endfor %}
-
-    {% if not data %}
-    <b>No entries found.</b>
-    {% endif %}
-
-</body>
-
-</html>
+{% endblock %}

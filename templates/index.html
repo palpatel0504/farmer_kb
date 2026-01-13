@@ -1,34 +1,65 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
-    <title>Farmer Support</title>
-</head>
+{% block content %}
 
-<body>
+<div class="text-center mb-4" style="padding: 40px 0;">
+    <h1 class="section-title" style="font-size: 3.5rem; margin-bottom: 20px;">Knowledge Base Search</h1>
+    <p style="color: var(--text-muted); font-size: 1.25rem; font-weight: 600;">Find solutions for common farming issues
+        quickly 🚀</p>
+</div>
 
-    <h2>Farmer Support – Knowledge Base</h2>
+<!-- Search Form -->
+<form method="get" action="/">
+    <div class="search-box">
+        <input type="text" name="q" value="{{ query }}" placeholder="e.g. 'tomato blight', 'irrigation'..."
+            class="search-input" autofocus>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
 
-    <form method="get">
-        <input type="text" name="q" value="{{ query }}" placeholder="Type farmer issue" style="width:60%;">
-        <button type="submit">Search</button>
-    </form>
-
-    {% if results %}
-    <hr>
+<!-- Results -->
+{% if results %}
+<div style="margin-top: 60px;">
+    <h3 class="section-title" style="font-size: 1.8rem; margin-bottom: 30px;">Search Results</h3>
     {% for r in results %}
-    <div style="border:1px solid #ccc; padding:10px; margin-top:10px;">
-        <b>Issue:</b> {{ r["issue"] }}<br><br>
-        <textarea readonly style="width:100%;height:70px;">{{ r["solution"] }}</textarea><br>
-        <button onclick="navigator.clipboard.writeText(`{{ r['solution'] }}`)">Copy Solution</button>
+    <div class="card">
+        <h4
+            style="color: #FF8008; margin-bottom: 12px; font-size: 1.4rem; font-family: var(--font-heading); font-weight: 700;">
+            {{
+            r["issue"] }}</h4>
+        <div
+            style="background: rgba(255, 128, 8, 0.05); padding: 20px; border-radius: 12px; margin-bottom: 20px; border: 1px dashed rgba(255, 128, 8, 0.3); white-space: pre-wrap; font-size: 1rem; color: var(--text-main); line-height: 1.7;">
+            {{ r["solution"] }}</div>
+        <button class="btn btn-secondary btn-sm" onclick="copyToClipboard('{{ r['solution'] }}', this)">
+            Copy Solution
+        </button>
     </div>
     {% endfor %}
-    {% elif query %}
-    <hr>
-    <b>No matching solution found.</b><br>
-    Please contact support at <b>12345678</b>.
-    {% endif %}
+</div>
+{% elif query %}
+<div class="card text-center" style="margin-top: 40px; padding: 40px;">
+    <h3 style="color: var(--text-muted);">No results found</h3>
+    <p style="margin-top: 10px;">We couldn't find any matches for "<strong>{{ query }}</strong>".</p>
+    <p style="margin-top: 5px;">Please try a different keyword or contact support at <strong>123-456-7890</strong>.</p>
+</div>
+{% endif %}
 
-</body>
+{% endblock %}
 
-</html>
+{% block scripts %}
+<script>
+    function copyToClipboard(text, btn) {
+        navigator.clipboard.writeText(text).then(function () {
+            const originalText = btn.innerText;
+            btn.innerText = "Copied!";
+            btn.style.background = "#e8f5e9";
+            btn.style.color = "#2e7d32";
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = "";
+                btn.style.color = "";
+            }, 2000);
+        });
+    }
+</script>
+{% endblock %}
