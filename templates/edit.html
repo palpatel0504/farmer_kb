@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Edit Query</title>
+</head>
+
+<body>
+
+    <h2>Edit Query</h2>
+
+    <form method="post">
+        Issue:<br>
+        <input type="text" name="issue" value="{{ row['issue'] }}" style="width:100%;" required><br><br>
+
+        Solution:<br>
+        <textarea name="solution" style="width:100%;height:100px;" required>{{ row['solution'] }}</textarea><br><br>
+
+        <button type="submit">Update</button>
+    </form>
+
+    <br><a href="/admin">⬅ Back</a>
+
+</body>
+
+</html>

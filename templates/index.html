@@ -2,63 +2,32 @@
 <html>
 
 <head>
-    <title>Farmer Support Knowledge Base</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 30px;
-        }
-
-        input {
-            width: 60%;
-            padding: 8px;
-        }
-
-        button {
-            padding: 8px 12px;
-            margin-left: 5px;
-        }
-
-        .card {
-            border: 1px solid #ccc;
-            padding: 15px;
-            margin-top: 15px;
-        }
-
-        textarea {
-            width: 100%;
-            height: 80px;
-        }
-    </style>
+    <title>Farmer Support</title>
 </head>
 
 <body>
 
-    <h2>Farmer Support – Internal Knowledge Base</h2>
+    <h2>Farmer Support – Knowledge Base</h2>
 
     <form method="get">
-        <input type="text" name="q" placeholder="Type farmer issue (e.g. kyc not happening)" value="{{ query }}" />
+        <input type="text" name="q" value="{{ query }}" placeholder="Type farmer issue" style="width:60%;">
         <button type="submit">Search</button>
     </form>
 
     {% if results %}
     <hr>
     {% for r in results %}
-    <div class="card">
-        <b>Issue:</b> {{ r[0] }}<br><br>
-
-        <textarea readonly>{{ r[1] }}</textarea><br>
-        <button onclick="navigator.clipboard.writeText(`{{ r[1] }}`)">
-            Copy Solution
-        </button>
+    <div style="border:1px solid #ccc; padding:10px; margin-top:10px;">
+        <b>Issue:</b> {{ r["issue"] }}<br><br>
+        <textarea readonly style="width:100%;height:70px;">{{ r["solution"] }}</textarea><br>
+        <button onclick="navigator.clipboard.writeText(`{{ r['solution'] }}`)">Copy Solution</button>
     </div>
     {% endfor %}
     {% elif query %}
     <hr>
     <b>No matching solution found.</b><br>
-    Please contact support at <b>12345678</b> for further assistance.
+    Please contact support at <b>12345678</b>.
     {% endif %}
-
 
 </body>
 
