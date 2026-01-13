@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Farmer Support Knowledge Base</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        input {
+            width: 60%;
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin-left: 5px;
+        }
+
+        .card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Farmer Support – Internal Knowledge Base</h2>
+
+    <form method="get">
+        <input type="text" name="q" placeholder="Type farmer issue (e.g. kyc not happening)" value="{{ query }}" />
+        <button type="submit">Search</button>
+    </form>
+
+    {% if results %}
+    <hr>
+    {% for r in results %}
+    <div class="card">
+        <b>Issue:</b> {{ r[0] }}<br><br>
+
+        <textarea readonly>{{ r[1] }}</textarea><br>
+        <button onclick="navigator.clipboard.writeText(`{{ r[1] }}`)">
+            Copy Solution
+        </button>
+    </div>
+    {% endfor %}
+    {% elif query %}
+    <hr>
+    <b>No matching solution found.</b><br>
+    Please contact support at <b>12345678</b> for further assistance.
+    {% endif %}
+
+
+</body>
+
+</html>
